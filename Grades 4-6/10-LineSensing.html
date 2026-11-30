@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 10</title>
+  <link rel="stylesheet" href="../lesson-styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="lessonTitle">Lesson Title Goes Here</h1>
+          <p class="subtitle" id="lessonSummary"></p>
+          <div class="hero-actions" aria-label="Lesson resources">
+            <button class="hero-action" id="createPdfButton" type="button">Create PDF</button>
+            <a class="hero-action" href="../troubleshooting_common_problems.html" target="_blank" rel="noopener noreferrer">Troubleshooting Common Problems</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta" id="overviewList"></div>
+    </header>
+
+    <section class="card span-12">
+      <div class="card-header">Instructions</div>
+      <div class="card-body" id="instructionsBox"></div>
+    </section>
+
+    <main class="grid">
+      <section class="card span-6">
+        <div class="card-header">Setup</div>
+        <div class="card-body">
+          <div class="callout" id="setupNote"></div>
+          <div class="footer-note" id="setupTips"></div>
+        </div>
+      </section>
+
+      <section class="card span-6">
+        <div class="card-header">Materials Needed</div>
+        <div class="card-body" id="materialsBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Intro Activity</div>
+        <div class="card-body" id="introBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Coding Stages</div>
+        <div class="card-body">
+          <div class="accordion" id="codingSetsBox"></div>
+        </div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Finished early?</div>
+        <div class="card-body" id="finishedEarlyBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <details class="expandable-card" open>
+          <summary>Standards</summary>
+          <div class="card-body" id="standardsBox"></div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="../pdf-export.js"></script>
+  <script>
+    // Edit this object to create a new lesson.
+    const lessonData = {
+      "title": "Lesson 10: Using Variables to Create a Line Sensing Finch",
+      "summary": "Students will identify the programming constructs needed to solve a problem and design a block-based Finch program that uses if-then-else logic, variables, and arithmetic operators to guide the robot along a black line, correcting syntactic errors as needed.",
+      "audience": "Grades 4-6",
+      "time": "Multiple Classes",
+      "method": "Microsoft MakeCode (https://makecode.microbit.org/#pub:_Fra37z3mJ5ED)",
+      "standards": [
+            "(MC) Can identify the programming constructs needed to solve a problem (pattern recognition)",
+            "(MC) Designs solutions (algorithms) that use sequence, selection and iteration",
+            "(MC) Creates programs using a block-based programming language",
+            "(MC) Creates programs that reliably output an expected result based on a range of inputs",
+            "(MC) Uses if, then and else statements within programs",
+            "(MC) Detects and corrects syntactic errors",
+            "(MC) Declares and assigns variables",
+            "(MC) Uses arithmetic operators such as addition, subtraction, multiplication and division"
+      ],
+      "materials": [
+            "Finch robot",
+            "USB mini B cable",
+            "black paper and clear tape or black tape",
+      ],
+      "setupNote": "Create a circular track that is about 4 inches wide using black paper and clear tape or black tape. You can make multiple tracks to reduce waiting time and create tracks of different sizes and shapes.",
+      "setupTips": "If the tape bunches, the Finch may have difficulty following the line or may get stuck.",
+      "intro": "create an activity where students have to sense something/do a one foot pivot",
+      "finishedEarly": "Encourage students help others around them.",
+      "codingSets": [
+            {
+                  "title": "Finch Line Sensing",
+                  "instructions": "Students will use a complex if-else structure, variables, comparison logic, wheel movement, and line sensing. Students may need to adjust the threshold value depending on lighting in the room.",
+                  "steps": [
+                        {
+                              "title": "In Variables, create a new variable named 'threshold,' place it in the start block, and set the value to 62.",
+                              "text": "This variable will be used to determine if the Finch is one the line or off the line based on the sensor readings. Students may need to experiment with the value of this variable to find the optimal threshold for their environment.",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line1.gif"
+                        },
+                        {
+                              "title": "In Variables, create a new variable named 'speed,' place it in the start block, and set the value to 12.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line2.gif"
+                        },
+                        {
+                              "title": "From Input, drag out an 'on button A pressed' block.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line3.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Stop' block and place it inside the 'on button A pressed' block.",
+                              "text": "Adding this allows for an easy way to stop the Finch as it goes around a continuous track.",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line4.gif"
+                        },
+                        {
+                              "title": "From Input, drag out an 'on button A pressed' block and change 'A' to 'B'.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line5.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Start' block and place it inside the 'on button B pressed' block.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line6.gif"
+                        },
+                        {
+                              "title": "From Logic, drag out an 'if-else' block and place it inside the 'on button B pressed' block under the 'Finch Start' block. Click the '+' button twice to add two 'else if' statements.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line7.gif"
+                        },
+                        {
+                              "title": "From Logic, drag out an 'and' block from the Boolean section and use it to replace the first 'true' block.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line8.gif"
+                        },
+                        {
+                              "title": "From Logic, drag out a 'less than' block from the Comparatives section and fill the space on the left of the 'and' block with it. Drag another out and place it in the space on the right of the 'and' block.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line9.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Right Line' block and place it on the left side of the first comparison block. Change 'right' to 'left' and then, from Variables, drag out a 'threshold' block and place it on the right side of the comparison block.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line10.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Right Line' block and place it on the left side of the second comparison block. From Variables, drag out a 'threshold' block and place it on the right side of the comparison block.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line11.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Wheels' block and place it under the first 'if' statement. From Variables, drag out a 'speed' block and replace the default 0 with it after L. From Variables, drag out another 'speed' block and replace the default 0 with it after R.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line12.gif"
+                        },
+                        {
+                              "title": "Duplicate the comparison statement on the left of the first 'if' statement and drag it so it replaces the 'false' block by the first 'if else' statement.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line13.gif"
+                        },
+                        {
+                              "title": "Duplicate the comparison statement on the right of the second 'if' statement and drag it so it replaces the 'false' block by the second 'if else' statement.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line14.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Wheels' block and place it under the first 'if else' statement. From Variables, drag out a 'speed' block and replace the default 0 with it after R.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line15.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Wheels' block and place it under the second 'if else' statement. From Variables, drag out a 'speed' block and replace the default 0 with it after L.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line16.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Finch Wheels' block and place it under the second 'if' statement. From Math, drag out a 'multiplication' block and replace the default 0 with it after L. Change the second value to -1 and from Variables, drag out a 'speed' block and replace the first 0 value with it. Duplicate the 'multiplication' block and replace the default 0 after R with it.",
+                              "text": "",
+                              "gif": "../FinchBlox%20GIFs/LineSensing/line17.gif"
+                        }
+                  ],
+                  "finalCode": {
+                        "title": "Finished Line Sensing Code",
+                        "caption": "",
+                        "image": "../Final%20Code%Screenshots/LineSensing.png"
+                  }
+            }
+      ]
+};
+  </script>
+  <script src="../lesson-engine.js"></script>
+</body>
+</html>
