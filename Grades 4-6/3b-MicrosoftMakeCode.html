@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 3b</title>
+  <link rel="stylesheet" href="../lesson-styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="lessonTitle">Lesson Title Goes Here</h1>
+          <p class="subtitle" id="lessonSummary"></p>
+          <div class="hero-actions" aria-label="Lesson resources">
+            <button class="hero-action" id="createPdfButton" type="button">Create PDF</button>
+            <a class="hero-action" href="../troubleshooting_common_problems.html" target="_blank" rel="noopener noreferrer">Troubleshooting Common Problems</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta" id="overviewList"></div>
+    </header>
+
+    <section class="card span-12">
+      <div class="card-header">Instructions</div>
+      <div class="card-body" id="instructionsBox"></div>
+    </section>
+
+    <main class="grid">
+      <section class="card span-6">
+        <div class="card-header">Setup</div>
+        <div class="card-body">
+          <div class="callout" id="setupNote"></div>
+          <div class="footer-note" id="setupTips"></div>
+        </div>
+      </section>
+
+      <section class="card span-6">
+        <div class="card-header">Materials Needed</div>
+        <div class="card-body" id="materialsBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Intro Activity</div>
+        <div class="card-body" id="introBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Coding Stages</div>
+        <div class="card-body">
+          <div class="accordion" id="codingSetsBox"></div>
+        </div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Finished early?</div>
+        <div class="card-body" id="finishedEarlyBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <details class="expandable-card" open>
+          <summary>Standards</summary>
+          <div class="card-body" id="standardsBox"></div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="../pdf-export.js"></script>
+  <script>
+    // Edit this object to create a new lesson.
+    const lessonData = {
+      "title": "Lesson 3b: Introduction to Block-Based Coding with Finch Racing",
+      "summary": "Students will identify a task best completed by humans or computers, identify the programming constructs needed to solve a problem, and create a block-based Finch racing program that reliably achieves the goal while testing, revising, and correcting syntactic errors as needed.",
+      "audience": "Grades 4-6",
+      "time": "45 minutes",
+      "method": "Microsoft MakeCode (https://makecode.microbit.org/#pub:_Fra37z3mJ5ED)",
+      "standards": [
+            "(MC) Can identify tasks that are best completed by humans or computers",
+            "(MC) Can identify the programming constructs needed to solve a problem (pattern recognition)",
+            "(MC) Creates programs using a block-based programming language",
+            "(MC) Creates programs that reliably output an expected result based on a range of inputs",
+            "(MC) Detects and corrects syntactic errors",
+      ],
+      "materials": [
+            "Finch robot",
+            "USB mini B cable",
+            "tape"
+      ],
+      "setupNote": "Use masking tape to mark a start line and finish box in a clear area between 3 and 6 meters apart. Click here for pre-lesson tips on Microsoft MakeCode.",
+      "setupTips": "The finish box size should correspond to the age of the students; smaller (~15 centimeters larger than the Finch) for older students and larger (one meter) for younger students.",
+      "intro": "Students will practice precision and repetition by playing 'Zip, Zap, Zop.' In this game, students start by making a large circle with one student starting by making eye contact with another student and saying 'Zip,' then that student makes eye contact with another student and says 'Zap,' and the following student makes eye contact with a new student and says 'Zop,' continuing around the circle until the rules are broken: someone says the wrong word or someone goes out of turn. The game restarts with the student who broke the rules sitting down and the remaining students continuing the game until only one student remains standing.",
+      "finishedEarly": "Students who finish early should add code so their Finch performs a dance, flashes lights, and makes celebratory noises after racing. If students finish with that, they can share their discoveries with students around them.",
+      "codingSets": [
+            {
+                  "title": "Finch Racing for a 3-meter course (note: this code will look simple, but students should spend time exploring Microsoft MakeCode, specifically in their post-finish celebration)",
+                  "instructions": "Using distance-based movement, students must get their Finches from the start line to the finish line the fastest without exiting the finish box. Have students measure part of the course (ex. a tile, if there are tiles) and then count out how far to make their Finch go to finish. Encourage students to test and then iterate when the Finch doesn't do exactly what they want. Encourage students to test their code multiple times because the Finches aren't the most percise technology; this is also an opportunity to talk about tasks completed by humans vs. technology. After all students have completed practice runs with their code working, create a bracket of Finches and have them race until there is a winner. During the racing, ensure that the students do not start their Finch until \"go\" is given. If a Finch leaves the finish box, they are disqualified. The winner is the Finch that crosses the finish line first and stays in the finish box.",
+                  "steps": [
+                        {
+                              "title": "From Input, drag out an 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/OnButtonAPressed.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Start Finch' block and place it inside the 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/FinchStart.gif"
+                        },
+                        {
+                              "title": "Add a Move Forward Block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/race/race1.gif"
+                        },
+                        {
+                              "title": "Change the Distance to 330 and the Speed to 100",
+                              "text": "In MakeCode, students can type in precise distances. The additional 30 cm was necessary when running the Finch on carpet.",
+                              "gif": "../MakeCode%20GIFs/race/race2.gif"
+                        }
+                  ],
+                  "finalCode": {
+                        "title": "Finished Racing Code",
+                        "caption": "",
+                        "image": "../Final%20Code%Screenshots/MakeCode-Race3m.png"
+                  }
+            }
+      ]
+};
+  </script>
+  <script src="../lesson-engine.js"></script>
+</body>
+</html>
