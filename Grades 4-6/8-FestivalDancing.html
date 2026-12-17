@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lesson 8</title>
+  <link rel="stylesheet" href="../lesson-styles.css" />
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="hero-top">
+        <div>
+          <h1 id="lessonTitle">Lesson Title Goes Here</h1>
+          <p class="subtitle" id="lessonSummary"></p>
+          <div class="hero-actions" aria-label="Lesson resources">
+            <button class="hero-action" id="createPdfButton" type="button">Create PDF</button>
+            <a class="hero-action" href="../troubleshooting_common_problems.html" target="_blank" rel="noopener noreferrer">Troubleshooting Common Problems</a>
+          </div>
+        </div>
+      </div>
+      <div class="hero-meta" id="overviewList"></div>
+    </header>
+
+    <section class="card span-12">
+      <div class="card-header">Instructions</div>
+      <div class="card-body" id="instructionsBox"></div>
+    </section>
+
+    <main class="grid">
+      <section class="card span-6">
+        <div class="card-header">Setup</div>
+        <div class="card-body">
+          <div class="callout" id="setupNote"></div>
+          <div class="footer-note" id="setupTips"></div>
+        </div>
+      </section>
+
+      <section class="card span-6">
+        <div class="card-header">Materials Needed</div>
+        <div class="card-body" id="materialsBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Intro Activity</div>
+        <div class="card-body" id="introBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Coding Stages</div>
+        <div class="card-body">
+          <div class="accordion" id="codingSetsBox"></div>
+        </div>
+      </section>
+
+      <section class="card span-12">
+        <div class="card-header">Finished early?</div>
+        <div class="card-body" id="finishedEarlyBox"></div>
+      </section>
+
+      <section class="card span-12">
+        <details class="expandable-card" open>
+          <summary>Standards</summary>
+          <div class="card-body" id="standardsBox"></div>
+        </details>
+      </section>
+    </main>
+  </div>
+
+  <script src="../pdf-export.js"></script>
+  <script>
+    // Edit this object to create a new lesson.
+    const lessonData = {
+      "title": "Lesson 8: Using Radio Signals and If Statements for Anguillan Festival Dancing",
+      "summary": "Students will collaborate to thoughtfully create a dance routine by representing algorithms using symbols while identifying that a coordinated dance routine is best completed by humans but can be adapted for computers. After planning, students will design  a block-based program for Anguillan festival dancing that uses sequence, if-then-else selection, and loops (if time allows) to produce a reliable routine while correcting syntactic errors as needed.",
+      "audience": "Grades 4-6",
+      "time": "45 minutes",
+      "method": "Microsoft MakeCode (https://makecode.microbit.org/#pub:_Fra37z3mJ5ED)",
+      "standards": [
+            "(MC) Represents algorithms using symbols",
+            "(MC) Can identify tasks that are best completed by humans or computers",
+            "(MC) Can identify the programming constructs needed to solve a problem (pattern recognition)",
+            "(MC) Can use logic to explain how an algorithm works",
+            "(MC) Designs solutions (algorithms) that use sequence, selection and iteration",
+            "(MC) Creates programs using a block-based programming language",
+            "(MC) Creates programs that reliably output an expected result based on a range of inputs",
+            "(MC) Uses if, then and else statements within programs",
+            "(MC) Uses while, until and for loops within programs",
+            "(MC) Detects and corrects syntactic errors",
+            "(MC) Designs programs based on an algorithm that they have designed"
+      ],
+      "materials": [
+            "Finch robot",
+            "USB mini B cable",
+            "LEGOs",
+            "pipe cleaners, paper, or other materials for decorating the Finch"
+      ],
+      "setupNote": "Have a space in the classroom for students to showcase their dance routines.",
+      "setupTips": "Split students into groups and instruct them that their Finches are part of a festival group and they will be creating a dance routine for it. Have students draw an algorithm for their Finches where they coordinate them to move together and showcase one at a time using the 'wait' block.",
+      "intro": "Use this video to inspire the kids to code Finches for festival dancing: https://www.youtube.com/watch?v=WeEQJHHibyU&t=84s",
+      "finishedEarly": "Encourage students to incorporate loops or learn how to spin in a circle using wheel movement. They can also decorate their Finches with Legos, pipe cleaners, paper, or other materials, add more dance moves, or help others around them. Have students showcase their dance routines to the class and vote on their favorite ones.",
+      "codingSets": [
+            {
+                 "title": "Student 1: Anguillan Festival Dancing",
+                  "instructions": "This is a basic routine for a Finch starting in the center spaced about 30 cm apart; encourage students to incorporate lights and micro:bit icons.",
+                  "steps": [
+                        {
+                              "title": "From input, drag out an 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-ButtonA.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Start Finch' block and place it inside the 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-Start.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block, place it underneath the 'Start Finch' block, and change the distance to 20 cm",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-3.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block, place it underneath the 'Move Forward' block, and change the degrees to 360",
+                              "text": "This is the center Finch's solo",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-4.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block, place it underneath the 'Turn Right' block, and change the direction to 'backwards'",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-5.gif"
+                        },
+                        {
+                              "title": "From radio, drag out a 'Radio Send Number' block, place it underneath the 'Move Backward' block, and change the number to 1",
+                              "text": "This will signal to the other Finches to start moving",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-6.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it underneath the 'Radio Send Number' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-7.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block and place it underneath the 'Turn Right' block",
+                              "text": "After this, the Finch will pause until a radio signal is received.",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-8.gif"
+                        },
+                        {
+                              "title": "From radio, drag out a 'on Radio number' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-9.gif"
+                        },
+                        {
+                              "title": "From logic, drag out an 'if 'true' then' block and place it inside the 'on Radio number' block. Now press the '+' sign twice and then the bottom '-' sign.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-10.gif"
+                        },
+                        {
+                              "title": "From logic, drag out a '0 = 0' block and replace the top 'true' in the if statement with it.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-11.gif"
+                        },
+                        {
+                              "title": "In variables, create a variable named 'numberReceived.' Drag out the variable name and have it replace the '0' on the left side of the equal sign and change the '0' on the right side of the equal sign to 2.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-12.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it inside the 'if receivedNumber = 2 then' statement. Change 'right' to 'left' and the degrees to 180.",
+                              "text": "In this step, all the Finches will turn to the left together",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-13.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block and place it under the 'Turn Left' block.",
+                              "text": "In this step, all the Finches will move together",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-14.gif"
+                        },
+                        {
+                              "title": "From logic, drag out a '0 = 0' block and replace the 'true' in the else-if-then statement with it. Then, from Variables, drag out the variable name and have it replace the '0' on the left side of the equal sign and change the '0' on the right side of the equal sign to 3.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-15.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it inside the 'else if receivedNumber = 3 then' statement. Change the degrees to 360.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-CDance-16.gif"
+                        }
+                  ],
+                  "finalCode": {
+                        "title": "Finished Festival Dance Code (Center Finch)",
+                        "caption": "",
+                        "image": "../Final%20Code%20Screenshots/MakeCode-CDance.png"
+                  }
+            },
+            {
+                "title": "Student 2: Anguillan Festival Dancing",
+                "instructions": "This is a basic routine for a Finch starting in the right spaced about 30 cm from the center Finch; encourage students to incorporate lights and micro:bit icons.",
+                "steps": [ 
+                        {
+                              "title": "From input, drag out an 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-ButtonA.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Start Finch' block and place it inside the 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-Start.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block and place it underneath the 'Start Finch' block.",
+                              "text": "After this, the Finch will pause until a radio signal is received.",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-MoveForward.gif"
+                        },
+                        {
+                              "title": "From radio, drag out a 'on Radio number' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-radio.gif"
+                        },
+                        {
+                              "title": "From logic, drag out an 'if 'true' then' block and place it inside the 'on Radio number' block. Now press the '+' sign twice and then the bottom '-' sign.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-else-elseif.gif"
+                        },
+                        {
+                              "title": "From logic, drag out a '0 = 0' block and replace the top 'true' in the if statement with it. Drag out another '0 = 0' block from logic and replace the 'true' in the else-if statement.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-Comparison.gif"
+                        },
+                        {
+                              "title": "In variables, create a variable named 'numberReceived.' Drag out the variable name and have it replace the top and bottom '0' on the left side of the equal sign.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-receivedNumber.gif"
+                        },
+                        {
+                              "title": "Change the top '0' on the right side of the equal sign to 1 and the bottom '0' on the right side of the equal sign to 3.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-1.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it inside the 'if receivedNumber = 1 then' statement.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-2.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block, place it underneath the 'Turn Right' block, and change the distance to 20 cm.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-3.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block, place it underneath the 'Move Forward' block, and change the degrees to 360",
+                              "text": "This is the right Finch's solo",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-4.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block, place it underneath the 'Turn Right' block, and change the direction to 'backwards'",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-5.gif"
+                        },
+                        {
+                              "title": "From radio, drag out a 'Radio Send Number' block, place it underneath the 'Move Backward' block, and change the number to 2",
+                              "text": "This will signal to the other Finches to start moving",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-6.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it underneath the 'radio send number' block. Change 'right' to 'left' and the degrees to 180.",
+                              "text": "In this step, all the Finches will turn to the left together",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-7.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block and place it underneath the 'Turn Left' statement.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-8.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it inside the 'else if receivedNumber = 3 then' statement. Change the degrees to 360.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-RDance-9.gif"
+                        }
+                  ],    
+                  "finalCode": {
+                        "title": "Finished Festival Dance Code (Right Finch)",
+                        "caption": "",
+                        "image": "../Final%20Code%20Screenshots/MakeCode-RDance.png"
+                  }
+            },
+            {
+                "title": "Student 3: Anguillan Festival Dancing",
+                "instructions": "This is a basic routine for a Finch starting in the left spaced about 30 cm from the center Finch; encourage students to incorporate lights and micro:bit icons.",
+                "steps": [  
+                        {
+                              "title": "From input, drag out an 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-ButtonA.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Start Finch' block and place it inside the 'On Button 'A' Pressed' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-Start.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block and place it underneath the 'Start Finch' block.",
+                              "text": "After this, the Finch will pause until a radio signal is received.",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-MoveForward.gif"
+                        },
+                        {
+                              "title": "From radio, drag out a 'on Radio number' block",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-radio.gif"
+                        },
+                        {
+                              "title": "From logic, drag out an 'if 'true' then' block and place it inside the 'on Radio number' block. Now press the '+' sign twice and then the bottom '-' sign.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-else-elseif.gif"
+                        },
+                        {
+                              "title": "From logic, drag out a '0 = 0' block and replace the top 'true' in the if statement with it. Drag out another '0 = 0' block from logic and replace the 'true' in the else-if statement.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-Comparison.gif"
+                        },
+                        {
+                              "title": "In variables, create a variable named 'numberReceived.' Drag out the variable name and have it replace the top and bottom '0' on the left side of the equal sign.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-Dance-receivedNumber.gif"
+                        },
+                        {
+                              "title": "Change the top '0' on the right side of the equal sign to 1 and the bottom '0' on the right side of the equal sign to 2.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-1.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it inside the 'if receivedNumber = 1 then' statement.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-2.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block and place it underneath the 'Turn Right' block.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-3.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block and place it inside the 'else if receivedNumber = 2 then' statement. Change 'right' to 'left' and the degrees to 180.",
+                              "text": "In this step, all the Finches will turn to the left together",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-4.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block, place it underneath the 'Turn Right' block, and change the distance to 20 cm.",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-5.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block, place it underneath the 'Move Forward' block, and change the degrees to 360",
+                              "text": "This is the left Finch's solo",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-6.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Move Forward' block, place it underneath the 'Turn Right' block, and change the direction to 'backwards'",
+                              "text": "",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-7.gif"
+                        },
+                        {
+                              "title": "From radio, drag out a 'Radio Send Number' block, place it underneath the 'Move Backward' block, and change the number to 3",
+                              "text": "This will signal to the other Finches to start moving",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-8.gif"
+                        },
+                        {
+                              "title": "From Finch, drag out a 'Turn Right' block, place it underneath the 'radio send number' block, and change the degrees to 360.",
+                              "text": "In this step, all the Finches will turn around together",
+                              "gif": "../MakeCode%20GIFs/dance/MakeCode-LDance-9.gif"
+                        }
+                  ],
+                  "finalCode": {
+                        "title": "Finished Festival Dance Code (Left Finch)",
+                        "caption": "",
+                        "image": "../Final%20Code%20Screenshots/MakeCode-LDance.png"
+                  }
+            }
+      ]
+};
+  </script>
+  <script src="../lesson-engine.js"></script>
+</body>
+</html>
